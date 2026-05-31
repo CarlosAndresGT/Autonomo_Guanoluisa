@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: 'postgres:15-alpine'
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=espe_tech_db
+      - POSTGRES_USER=paulo
+      - POSTGRES_PASSWORD=espe.123
+    ports:
+      - '5433:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@espe.edu.ec
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
+volumes:
+  pgdata:
+  pgadmin_data:
